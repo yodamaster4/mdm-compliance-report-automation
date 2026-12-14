@@ -12,6 +12,7 @@ from openpyxl import load_workbook
 # ==========================================
 SOURCE_FILE = "Monthly Employee Report.xlsx"
 OUTPUT_DIR = "./Generated_Branch_Reports"
+DEFAULT_BRANCH_COUNT = 10  # Used only to generate a starter Branch_Config.xlsx
 CONFIG_FILE = "Branch_Config.xlsx"  # Maps Branch Number to Branch Name & Recipient Emails
 
 # Set to True to send immediately; False will create Outlook drafts / display them
@@ -430,10 +431,10 @@ def main():
     if os.path.exists(CONFIG_FILE):
         config_df = pd.read_excel(CONFIG_FILE)
     else:
-        # Fallback default configuration for all 17 branches
+        # Fallback default configuration (DEFAULT_BRANCH_COUNT placeholder branches)
         config_df = pd.DataFrame([
             {"Branch_ID": str(i), "Branch_Name": f"Branch_{i}", "Recipients": "manager@company.com", "CC_Recipients": "manager@company.com"}
-            for i in range(1, 18)
+            for i in range(1, DEFAULT_BRANCH_COUNT + 1)
         ])
         config_df.to_excel(CONFIG_FILE, index=False)
         print(f"Generated default '{CONFIG_FILE}'. Please populate actual branch names & emails.")
